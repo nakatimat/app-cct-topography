@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversor de Coordenadas Topográficas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Conversor de Coordenadas Topográficas</h1>
+    <p>Carregue um arquivo LandXML (Leica Captivate) para ver os pontos e suas coordenadas.</p>
+  </header>
+
+  <main>
+    <div class="card" id="drop">
+      <strong>Arraste o arquivo .xml aqui</strong> ou clique para selecionar
+      <input type="file" id="file" accept=".xml,text/xml,application/xml" class="hidden">
+      <div id="msg"></div>
+    </div>
+
+    <div id="result" class="hidden">
+      <div class="card"><div class="meta" id="meta"></div></div>
+
+      <div class="card">
+        <div class="toolbar">
+          <input type="search" id="q" placeholder="Filtrar por nome, tipo, papel…">
+          <select id="role"></select>
+          <select id="view">
+            <option value="group">Agrupar por tipo</option>
+            <option value="flat">Lista única</option>
+          </select>
+          <button id="csv" class="primary">Exportar CSV</button>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div id="groups"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/parser.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
